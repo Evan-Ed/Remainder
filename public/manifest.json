@@ -1,0 +1,18 @@
+{
+  "name": "余生账本",
+  "short_name": "余生账本",
+  "description": "用生命有限性催化每个人的当下行动",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f7f4",
+  "theme_color": "#e85d15",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

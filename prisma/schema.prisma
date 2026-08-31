@@ -1,0 +1,123 @@
+// Prisma 数据模型 - 余生账本
+// 核心数据实体: 用户、亲人、决策、行动、复盘
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// 用户档案 - 死亡倒计时的基础
+model User {
+  id                String    @id @default(cuid())
+  name              String
+  birthday          DateTime  // 用于计算生命进度
+  lifeExpectancy    Int       @default(85) // 期望寿命,可调整
+  gender            String?
+  city              String?
+  occupation        String?
+  lifeStage         String?   // 学生/职场新人/转型期/中年等
+  values            String?   // JSON存储用户价值观关键词
+  // 连续打卡
+  currentStreak     Int       @default(0)
+  longestStreak     Int       @default(0)
+  lastCheckIn       DateTime?
+  totalCheckIns     Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  lovedOnes         LovedOne[]
+  decisions         Decision[]
+  actions           Action[]
+  reflections       Reflection[]
+  checkIns          CheckIn[]
+}
+
+// 每日打卡记录
+model CheckIn {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime
+  mood      String?  // good/neutral/bad/regretful/grateful
+  note      String?  // 当日感受或后悔的事
+  createdAt DateTime @default(now())
+
+  @@unique([userId, date])
+}
+
+// 重要他人 - 共同时间计算
+model LovedOne {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name            String
+  relation        String    // 父母/伴侣/子女/朋友等
+  birthday        DateTime
+  lifeExpectancy  Int       @default(85)
+  city            String?
+  meetFrequency   String    @default("monthly") // daily/weekly/monthly/quarterly/yearly
+  healthStatus    String?   // good/fair/poor
+  notes           String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+// 决策记录 - 人生重大决策
+model Decision {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category        String    // 选专业/就业/选城市/职业转型/晋升/其他
+  title           String
+  context         String    // 决策背景
+  options         String    // JSON存储候选选项
+  chosenOption    String?   // 最终选择
+  reasoning       String?   // 选择理由
+  aiAdvice        String?   // AI生成的建议
+  status          String    @default("pending") // pending/in_progress/done/abandoned
+  decidedAt       DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  actions         Action[]
+}
+
+// 行动记录 - 每日行动与里程碑
+model Action {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  decisionId      String?   // 可关联到决策
+  decision        Decision? @relation(fields: [decisionId], references: [id], onDelete: SetNull)
+  title           String
+  description     String?
+  category        String    // 学习/工作/关系/健康/财务/兴趣
+  aiSuggested     Boolean   @default(false) // 是否AI建议
+  completed       Boolean   @default(false)
+  completedAt     DateTime?
+  dueDate         DateTime?
+  regretScore     Int?      // 1-10, 不做会后悔的程度
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+// 复盘记录 - 周期性人生反思
+model Reflection {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  period          String    // weekly/monthly/yearly
+  periodStart     DateTime
+  periodEnd       DateTime
+  wins            String    // 本期成就 JSON
+  challenges      String    // 本期挑战 JSON
+  learnings       String    // 本期反思 JSON
+  nextSteps       String    // 下期计划 JSON
+  lifeInsights    String?   // AI生成的洞察
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
