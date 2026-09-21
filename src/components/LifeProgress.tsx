@@ -24,16 +24,18 @@ export function LifeProgress({
   remainingDays,
   progressPercent,
 }: LifeProgressProps) {
-  const [now, setNow] = useState(new Date());
+  // 挂载后再取时间,避免 SSR/客户端时钟不一致导致 hydration 报错
+  const [now, setNow] = useState<Date | null>(null);
 
   // 实时秒钟倒数
   useEffect(() => {
+    setNow(new Date());
     const timer = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
 
   // 计算已度过秒数
-  const secondsLived = Math.floor((now.getTime() - 0) / 1000) % 86400; // 当日秒数
+  const secondsLived = now ? Math.floor(now.getTime() / 1000) % 86400 : 0; // 当日秒数
   const secondsRemainingToday = 86400 - secondsLived;
 
   return (
@@ -49,7 +51,7 @@ export function LifeProgress({
         <div className="flex items-center justify-between text-xs uppercase tracking-widest text-white/50">
           <span>life countdown</span>
           <span className="font-mono">
-            {now.toLocaleTimeString('zh-CN', { hour12: false })}
+            {now ? now.toLocaleTimeString('zh-CN', { hour12: false }) : '--:--:--'}
           </span>
         </div>
 

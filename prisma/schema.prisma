@@ -21,6 +21,7 @@ model User {
   occupation        String?
   lifeStage         String?   // 学生/职场新人/转型期/中年等
   values            String?   // JSON存储用户价值观关键词
+  details           String?   // JSON存储扩展档案(家乡/学历/MBTI/血型/身高体重/兴趣等)
   // 连续打卡
   currentStreak     Int       @default(0)
   longestStreak     Int       @default(0)

@@ -153,6 +153,7 @@ export async function completeAction(id: string) {
     data: { completed: true, completedAt: new Date() },
   });
   revalidatePath('/');
+  revalidatePath('/life');
   revalidatePath('/actions');
 }
 

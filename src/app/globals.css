@@ -134,4 +134,24 @@
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom);
   }
+
+  /* 竖排文字(章节编号、籍贯) */
+  .writing-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    letter-spacing: 0.35em;
+  }
+}
+
+@layer components {
+  /* 放映「你的一生」时,让章节内容整块退场,只剩画面 */
+  [data-life-main] {
+    transition: opacity 0.6s ease;
+  }
+
+  body.cinema [data-life-main] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, Compass, MessageCircle } from 'lucide-react';
 import { getLifeOverview } from '@/lib/queries';
 import { LifeProgress } from '@/components/LifeProgress';
 import { StreakCard } from '@/components/StreakCard';
@@ -31,6 +31,19 @@ export default async function HomePage() {
         remainingDays={remainingDays}
         progressPercent={progressPercent}
       />
+
+      {/* 生命全景入口 */}
+      <Link
+        href="/life"
+        className="group flex items-center justify-between rounded-2xl border border-ember-200/60 bg-gradient-to-r from-ember-50/80 to-white px-4 py-3 transition-all hover:border-ember-300 hover:shadow-md"
+      >
+        <span className="flex items-center gap-2.5">
+          <Compass className="h-4.5 w-4.5 text-ember-500" />
+          <span className="text-sm font-medium text-ink-900">生命全景</span>
+          <span className="text-xs text-ink-500">3D 的一生 · 身体账本 · 剩余清单</span>
+        </span>
+        <ArrowRight className="h-4 w-4 text-ink-300 transition-all group-hover:translate-x-1 group-hover:text-ember-500" />
+      </Link>
 
       {/* 连续打卡 - 黏性核心 */}
       <StreakCard

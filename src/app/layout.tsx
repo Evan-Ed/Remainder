@@ -36,9 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-CN" className={`${notoSans.variable} ${notoSerif.variable}`}>
       <body className="font-sans antialiased min-h-screen safe-bottom">
-        <div className="max-w-2xl mx-auto pb-24 px-4 md:px-6">
-          {children}
-        </div>
+        {children}
         <BottomNav />
       </body>
     </html>
