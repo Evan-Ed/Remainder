@@ -45,11 +45,11 @@
 - PWA 支持,可安装到手机桌面
 - 完整中文 UI,中文 README
 
-**GitHub**: https://github.com/qxiaoxiao1201-lang/life-planner
+**GitHub**: https://github.com/Evan-Ed/remainder
 
 ```bash
-git clone https://github.com/qxiaoxiao1201-lang/life-planner.git
-cd life-planner
+git clone https://github.com/Evan-Ed/remainder.git
+cd remainder
 npm install
 npm run db:push
 npm run dev
@@ -63,7 +63,7 @@ npm run dev
 
 ### Title
 
-Show HN: Life Planner – Death Countdown as Life Planning Tool
+Show HN: Remainder – Death Countdown as Life Planning Tool
 
 ### Body
 
@@ -89,7 +89,7 @@ I've been working on a life planning tool that uses death countdown as emotional
 - PWA support, installable to mobile home screen
 - Full Chinese UI, bilingual README
 
-GitHub: https://github.com/qxiaoxiao1201-lang/life-planner
+GitHub: https://github.com/Evan-Ed/remainder
 
 MIT licensed. Feedback and contributions welcome.
 
@@ -126,7 +126,7 @@ Tags: `程序员` `AI` `开源` `Next.js` `产品`
 然后意识到:有些事再不做就真的来不及了
 
 技术栈: Next.js + Prisma + SQLite
-GitHub: github.com/qxiaoxiao1201-lang/life-planner
+GitHub: github.com/Evan-Ed/remainder
 
 愿每个人都没有"如果当初"。
 
@@ -140,4 +140,4 @@ GitHub: github.com/qxiaoxiao1201-lang/life-planner
 > 死亡倒计时切入的人生规划工具,3 个页面 + 对话 Agent + 后悔清单打分。
 > Next.js + Prisma 全栈,本地 SQLite,大概 2 周迭代出来的。
 > 欢迎试用 + Star,也欢迎 PR。
-> https://github.com/qxiaoxiao1201-lang/life-planner
+> https://github.com/Evan-Ed/remainder

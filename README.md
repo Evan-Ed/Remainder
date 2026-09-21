@@ -1,4 +1,4 @@
-# 余生账本 · Life Planner
+# 余生账本 · Remainder
 
 > 用生命有限性催化每个人的当下行动
 
@@ -106,8 +106,8 @@
 ### 安装
 
 ```bash
-git clone https://github.com/qxiaoxiao1201-lang/life-planner.git
-cd life-planner
+git clone https://github.com/Evan-Ed/remainder.git
+cd remainder
 npm install
 ```
 
@@ -138,7 +138,7 @@ npm run start
 ## 目录结构
 
 ```
-life-planner/
+remainder/
 ├── prisma/
 │   ├── schema.prisma       数据模型 (User/LovedOne/Decision/Action/CheckIn/Reflection)
 │   └── seed.ts             示例数据
@@ -256,8 +256,8 @@ vercel
 ### Docker 部署
 
 ```bash
-docker build -t life-planner .
-docker run -p 3000:3000 life-planner
+docker build -t remainder .
+docker run -p 3000:3000 remainder
 ```
 
 Dockerfile 待补充。
@@ -308,14 +308,14 @@ MIT - 详见 [LICENSE](LICENSE) 文件
 
 ## 联系
 
-- GitHub: [@qxiaoxiao1201-lang](https://github.com/qxiaoxiao1201-lang)
-- 项目主页: https://github.com/qxiaoxiao1201-lang/life-planner
+- GitHub: [@Evan-Ed](https://github.com/Evan-Ed)
+- 项目主页: https://github.com/Evan-Ed/remainder
 
 ---
 
 ## English Summary
 
-**Life Planner** is an AI Native life planning tool that uses death countdown as emotional entry point to drive present-moment action.
+**Remainder** is an AI Native life planning tool that uses death countdown as emotional entry point to drive present-moment action.
 
 ### Features
 - Death countdown visualization with real-time seconds

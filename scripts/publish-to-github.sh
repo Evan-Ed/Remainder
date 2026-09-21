@@ -4,8 +4,8 @@
 #   1. 在 GitHub 网页上创建空仓库 (不要初始化)
 #   2. 设置环境变量:
 #      export GITHUB_TOKEN=ghp_xxx
-#      export GITHUB_USER=qxiaoxiao1201-lang
-#      export GITHUB_REPO=life-planner
+#      export GITHUB_USER=Evan-Ed
+#      export GITHUB_REPO=remainder
 #   3. 运行此脚本: bash scripts/publish-to-github.sh
 
 set -e
@@ -16,8 +16,8 @@ if [ -z "$GITHUB_TOKEN" ]; then
   exit 1
 fi
 
-GITHUB_USER="${GITHUB_USER:-qxiaoxiao1201-lang}"
-GITHUB_REPO="${GITHUB_REPO:-life-planner}"
+GITHUB_USER="${GITHUB_USER:-Evan-Ed}"
+GITHUB_REPO="${GITHUB_REPO:-remainder}"
 
 echo "📦 准备推送到 GitHub..."
 echo "   用户: $GITHUB_USER"
